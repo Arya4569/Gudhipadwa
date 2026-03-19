@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Gudi Padwa | Premium Greetings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --saffron: #FF9933;
+            --bg-dark: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- MUSIC CONTROL --- */
+        #musicControl {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none; /* Shows after click */
+            transition: all 0.3s ease;
+        }
+        #musicControl:hover { background: rgba(212, 175, 55, 0.2); transform: rotate(15deg); }
+        #musicControl svg { fill: var(--gold); width: 24px; height: 24px; }
+
+        /* --- FIRST PAGE (LANDING) --- */
+        #landing {
+            position: absolute;
+            text-align: center;
+            z-index: 10;
+            transition: opacity 1s ease;
+        }
+
+        #landing h2 {
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-weight: 300;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        #wishButton {
+            padding: 22px 65px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000;
+            background: linear-gradient(45deg, var(--gold), #fff, var(--gold));
+            background-size: 200% auto;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            animation: shine 3s linear infinite, breathe 2s ease-in-out infinite;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(212, 175, 55, 0.7); }
+        }
+
+        /* Interactive Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px var(--gold);
+            animation: fadeOut 1.2s forwards;
+        }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(40px) scale(0); } }
+
+        /* --- THE WISH BOX --- */
+        #messageCard {
+            display: none;
+            background: #0a0a0a;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            text-align: center;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s;
+            z-index: 20;
+        }
+
+        /* Box Hover Effect */
+        #messageCard:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+            border-color: #fff;
+        }
+
+        h1 {
+            font-family: 'Rozha One', serif;
+            color: var(--gold);
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+        }
+
+        .festive-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #222;
+        }
+
+        /* Quote Styling */
+        .glory-quote {
+            font-size: 1.1rem;
+            color: #efefef;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .small-quote {
+            font-style: italic;
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 30px;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .whatsapp-btn:hover { background-color: #1ebe57; transform: scale(1.05); }
+
+        .reveal-anim { animation: reveal 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music (Peaceful Flute) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle -->
+    <div id="musicControl" onclick="toggleMusic()">
+        <svg id="pauseIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        <svg id="playIcon" style="display:none;" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+
+    <!-- Interactive Landing -->
+    <div id="landing">
+        <h2>Shubh Gudi Padwa</h2>
+        <button id="wishButton">CLICK ME</button>
+    </div>
+
+    <!-- The Hover-Responsive Message Box -->
+    <div id="messageCard">
+        <h1>Happy Gudi Padwa</h1>
+        
+        <!-- Image -->
+        <img src="gudhi.jpg" alt="Gudi Padwa" class="festive-img">
+
+        <!-- Glory Quote (From User Image) -->
+        <p class="glory-quote">
+            "There must be a beginning of any great matter, but the continuing unto the end until it be thoroughly finished yields the true glory."
+        </p>
+
+        <!-- Small Festive Quote -->
+        <p class="small-quote">
+            May this New Year bring victory to your home and endless joy to your heart.
+        </p>
+
+        <a href="#" id="shareBtn" class="whatsapp-btn">
+            <svg style="margin-right: 10px;" width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.301-.15-1.781-.879-2.056-.979-.275-.101-.475-.149-.675.15-.199.299-.775.979-.95 1.178-.175.199-.35.224-.65.075-.3-.15-1.265-.467-2.41-1.485-.89-.794-1.49-1.775-1.665-2.074-.175-.3-.019-.462.13-.611.135-.133.3-.35.45-.524.151-.174.201-.299.301-.499.1-.2.05-.374-.025-.524-.075-.15-.675-1.625-.925-2.225-.244-.583-.493-.503-.675-.512-.175-.009-.375-.01-.575-.01s-.525.075-.8.374c-.275.299-1.05 1.024-1.05 2.495 0 1.472 1.075 2.894 1.225 3.094.15.199 2.116 3.231 5.126 4.534.717.311 1.275.497 1.711.636.72.229 1.375.196 1.892.119.577-.087 1.781-.727 2.031-1.428.25-.699.25-1.3.175-1.428-.075-.124-.275-.199-.575-.349z"/></svg>
+            Share Wish
+        </a>
+    </div>
+
+    <script>
+        const landing = document.getElementById('landing');
+        const wishButton = document.getElementById('wishButton');
+        const messageCard = document.getElementById('messageCard');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+
+        // 1. Interactive Cursor Sparkles
+        document.addEventListener('mousemove', (e) => {
+            if(landing.style.opacity === '0') return;
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1200);
+        });
+
+        // 2. Click Transition & Music Start
+        wishButton.addEventListener('click', () => {
+            landing.style.opacity = '0';
+            
+            // Audio starts on click (bypassing browser block)
+            bgMusic.play();
+            musicControl.style.display = 'block';
+
+            setTimeout(() => {
+                landing.style.display = 'none';
+                messageCard.style.display = 'block';
+                messageCard.classList.add('reveal-anim');
+            }, 800);
+        });
+
+        // 3. Play/Pause Control
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                playIcon.style.display = "none";
+                pauseIcon.style.display = "block";
+            } else {
+                bgMusic.pause();
+                playIcon.style.display = "block";
+                pauseIcon.style.display = "none";
+            }
+        }
+
+        // 4. WhatsApp Sharing
+        document.getElementById('shareBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            const text = "Wishing you a Happy Gudi Padwa! 'There must be a beginning of any great matter, but the continuing yields the true glory.' ✨🚩";
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        });
+    </script>
+</body>
+</html>
